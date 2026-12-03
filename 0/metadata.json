@@ -1,0 +1,37 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01M8YXQJBVJ2E1EXQ2Q1BHDF1R",
+  "session_id": "01a21c6c-93b7-7e60-a602-3008d8120d79",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-03T21:42:25.5152207Z",
+  "branch": "codex/sync-agent-instructions",
+  "checkpoints_count": 1,
+  "files_touched": null,
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "fc00ea0a7f9d",
+  "checkpoint_transcript_start": 54,
+  "transcript_lines_at_start": 54,
+  "compact_transcript_start": 12,
+  "session_token_usage": {
+    "input_tokens": 71892,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 356864,
+    "output_tokens": 1401,
+    "api_call_count": 6
+  },
+  "redaction": {
+    "replacements": 5,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
