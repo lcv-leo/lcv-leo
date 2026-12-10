@@ -404,6 +404,7 @@ Report the rating as the signal. Its rationale must name the two strongest reaso
 * A pull-request-level summary for every eligible pull request with: the full base and head SHAs; Entire checkpoint intent coverage (when applicable) and the Slop Rating with its two strongest concrete reasons; checks executed, checks not executed, residual validation gaps.
 * With no supported finding, the summary begins with exactly: `Review completed: no bugs, security defects, or other reportable issues were found in the reviewed changes, subject to the checks and residual validation gaps stated below.` — never silence, an emoji, an approval state, `LGTM`, or a claim about code outside the reviewed scope.
 * Never secrets, credentials, unnecessary exploit payloads, or weaponization details in pull-request comments.
+
 ---
 
 ## Running in GitHub Actions (`.github/workflows/claude.yml`)
