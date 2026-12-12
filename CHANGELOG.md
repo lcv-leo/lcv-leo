@@ -160,6 +160,9 @@ version. Dates are written `DD/MM/AAAA` in Brasília time (UTC−03:00).
 
 ### Changed
 
+- Schedule Dependabot version updates on Mondays at 05:00 Brasília time and group eligible
+  GitHub Actions and npm updates in one native pull request. Apply a seven-day cooldown with
+  exceptions for GitHub-owned Actions in `actions/*` and `github/*`.
 - Update the official Linear Release Action to v0.18.1 at its full commit SHA,
   select the official CLI v0.18.0 explicitly and retain upstream checksum
   verification (LCV-316).
