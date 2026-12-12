@@ -1,0 +1,9 @@
+{
+  "tool_use_id": "toolu_88114616e8d34c06987f1030",
+  "agent_id": "d08e0aaf-b8b4-435e-ae63-6995c0e48834",
+  "subagent_type": "security-review",
+  "task_description": "Secret scan of exact diff",
+  "started_at": "2026-12-12T17:57:14.7916455-03:00",
+  "completed_at": "2026-12-12T17:57:14.7927143-03:00",
+  "transcript_unavailable_reason": "transcript path unresolvable"
+}
