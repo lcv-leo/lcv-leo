@@ -73,12 +73,11 @@ jobs:
           scripts/generate-contribution-graph.test.mjs
           scripts/provenance-drift.test.mjs
 
-      - name: Run browser provenance tests without credentials
-        if: github.event_name == 'pull_request'
-        run: ./node_modules/.bin/playwright test
-
-      - name: Run browser provenance tests on a trusted ref
-        if: github.event_name != 'pull_request'
+      # The README render goes through api.github.com/markdown; anonymous calls
+      # share the hosted runner IP's 60/hour quota and fail with 403. The job
+      # token is limited to contents: read (read-only on fork pull requests),
+      # so authenticating the render grants the PR code no write access.
+      - name: Run browser provenance tests
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: ./node_modules/.bin/playwright test
