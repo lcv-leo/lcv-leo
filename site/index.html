@@ -62,9 +62,7 @@
           <a class="btn btn--ghost" href="mailto:contato@lcv.dev">contato@lcv.dev</a>
         </div>
         <dl class="hero__stats">
-          <div class="stat"><dt>AI models per review</dt><dd data-count="6">0</dd></div>
           <div class="stat"><dt>Products live</dt><dd data-count="5">0</dd></div>
-          <div class="stat"><dt>Packages on npm</dt><dd data-count="2">0</dd></div>
           <div class="stat"><dt>GitHub followers</dt><dd id="stat-followers" data-count="4">0</dd></div>
           <div class="stat"><dt>Public repos</dt><dd id="stat-repos" data-count="1">0</dd></div>
           <div class="stat"><dt>Stars earned</dt><dd id="stat-stars" data-count="0">0</dd></div>
@@ -104,17 +102,6 @@
       <h2>What I Do</h2>
     </div>
     <div class="cards">
-      <article class="card reveal" style="--accent: var(--tn-blue)">
-        <h3>cross-review <span class="chip chip--green">Live on npm</span></h3>
-        <p>An MCP server that runs adversarial code review across <strong>6 AI models</strong>
-        (GPT, Claude, Gemini, DeepSeek, Grok, Perplexity) with unanimous-convergence gates,
-        evidence custody and cost accounting.</p>
-      </article>
-      <article class="card reveal" style="--accent: var(--tn-purple)">
-        <h3>ultrabrain-mcp <span class="chip chip--green">Live on npm</span></h3>
-        <p>A structured deep-reasoning MCP server with branching, review and export —
-        thinking as an auditable artifact.</p>
-      </article>
       <article class="card reveal" style="--accent: var(--tn-green)">
         <h3>Calculadora Android <span class="chip chip--green">Published on Google Play</span></h3>
         <p>The currency calculator rebuilt as a native Android app — <strong>Kotlin + Jetpack Compose</strong>
@@ -137,11 +124,6 @@
         <h3>Maestro <span class="chip chip--blue">Shipping</span></h3>
         <p>A desktop writing &amp; orchestration studio in <strong>Tauri/Rust</strong> with
         deterministic engines — citations, link integrity, web evidence.</p>
-      </article>
-      <article class="card reveal" style="--accent: var(--tn-yellow)">
-        <h3>Payments in production <span class="chip chip--blue">Mercado Pago → Stripe</span></h3>
-        <p>Checkout Transparente + Orders API with 3DS and HMAC-signed webhooks, operated
-        daily; Stripe migration planned.</p>
       </article>
       <article class="card card--wide reveal" style="--accent: var(--tn-red)">
         <h3>A fleet that deploys itself</h3>
@@ -227,7 +209,6 @@
         <h3 class="stackrow__label mono">payments &amp; integrations</h3>
         <ul class="chips">
           <li style="--dot:#00B1EA">Mercado Pago</li>
-          <li style="--dot:#635BFF">Stripe (planned)</li>
           <li style="--dot:#c0caf5">Resend</li>
           <li style="--dot:#E01E5A">Slack Integrations</li>
           <li style="--dot:#5E6AD2">Linear</li>
@@ -271,9 +252,8 @@
       <p role="listitem"><span class="terminal__n">2</span>RED before GREEN — the failing test is half the proof</p>
       <p role="listitem"><span class="terminal__n">3</span>Every external action pinned to a full commit SHA, every dependency in a lockfile</p>
       <p role="listitem"><span class="terminal__n">4</span>Nothing reaches production outside a pull request merged into main</p>
-      <p role="listitem"><span class="terminal__n">5</span>Six AI models argue over my code before it ships — unanimity or it doesn't merge</p>
-      <p role="listitem"><span class="terminal__n">6</span>Evidence over narrative: logs, SHAs and run IDs, or it didn't happen</p>
-      <p role="listitem"><span class="terminal__n">7</span>From idea to deployed edge worker is my favorite journey</p>
+      <p role="listitem"><span class="terminal__n">5</span>Evidence over narrative: logs, SHAs and run IDs, or it didn't happen</p>
+      <p role="listitem"><span class="terminal__n">6</span>From idea to deployed edge worker is my favorite journey</p>
     </div>
   </section>
 
@@ -284,16 +264,6 @@
     </div>
     <div class="focus">
       <div class="focus__projects">
-        <article class="project reveal">
-          <header><h3>cross-review</h3><span class="chip chip--green">Live on npm</span></header>
-          <p class="project__stack mono">TypeScript + MCP + 6 AI providers</p>
-          <p>Adversarial multi-model code review with unanimous-convergence gates, evidence custody, budget preflight.</p>
-        </article>
-        <article class="project reveal">
-          <header><h3>ultrabrain-mcp</h3><span class="chip chip--green">Live on npm</span></header>
-          <p class="project__stack mono">TypeScript + MCP stdio server</p>
-          <p>Structured deep-reasoning sessions with branching, review and export.</p>
-        </article>
         <article class="project reveal">
           <header><h3>Reflexos da Alma</h3><span class="chip chip--green">Live</span></header>
           <p class="project__stack mono">React 19 + CF Workers + D1 + Vertex AI</p>
@@ -308,11 +278,6 @@
           <header><h3>Maestro</h3><span class="chip chip--blue">Shipping</span></header>
           <p class="project__stack mono">Tauri (Rust) + TypeScript</p>
           <p>Desktop writing &amp; orchestration studio — ABNT citations, link integrity, web evidence engines.</p>
-        </article>
-        <article class="project reveal">
-          <header><h3>Sponsor Motor</h3><span class="chip chip--blue">Live → Stripe planned</span></header>
-          <p class="project__stack mono">CF Worker + Hono + Mercado Pago</p>
-          <p>Donation payments with 3DS, signed webhooks and operator CLI.</p>
         </article>
       </div>
 
@@ -337,7 +302,6 @@
         </ul>
         <h3 class="mono focus__next">up next</h3>
         <ul class="chips chips--tight">
-          <li style="--dot:#635BFF">Stripe migration</li>
           <li style="--dot:#4285F4">Gemini explicit caching</li>
           <li style="--dot:#3DDC84">Android (Play Store)</li>
         </ul>
@@ -401,7 +365,7 @@
       <a class="connect__item" href="https://github.com/LCV-Ideas-Software" target="_blank" rel="noopener" style="--accent: var(--tn-cyan)">
         <span class="connect__label mono">org</span><span>LCV Ideas &amp; Software</span>
       </a>
-      <a class="connect__item" href="https://github.com/sponsors/lcv-leo" target="_blank" rel="noopener" style="--accent: var(--tn-green)">
+      <a class="connect__item" href="https://github.com/sponsors/lcv-ideas-software" target="_blank" rel="noopener" style="--accent: var(--tn-green)">
         <span class="connect__label mono">sponsor</span><span>GitHub Sponsors</span>
       </a>
     </div>

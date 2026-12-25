@@ -43,17 +43,14 @@ stack:
   desktop:   [Tauri (Rust)]
   mobile:    [Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit/OkHttp, Gradle]
   ai:        [MCP servers, Vertex AI (Gemini), Claude, GPT, Grok, DeepSeek, Perplexity]
-  payments:  [Mercado Pago (Orders API + 3DS), Stripe (planned)]
+  payments:  [Mercado Pago]
   quality:   [Vitest, Zod, Biome, ESLint, Prettier, CodeQL, Zizmor, OpenSSF Scorecard]
   ops:       [GitHub Actions, Wrangler, Dependabot, Linear, Slack]
 current:
-  - cross-review   → Multi-model adversarial code review MCP server (6 AI peers, unanimous gates) [npm]
-  - ultrabrain-mcp → Structured deep-reasoning MCP server [npm]
   - Reflexos da Alma → Public blog PWA (React + Workers + D1 + Vertex AI) [Live]
   - Oráculo Financeiro → Inflation-indexed fixed-income dashboard (React + Workers + D1) [Live]
   - Calculadora Android → Native Kotlin/Compose port of the currency calculator [Published on Google Play]
   - Maestro        → Desktop writing/orchestration studio (Tauri + Rust) [Shipping]
-  - Sponsor Motor  → Donation payments worker (Mercado Pago → Stripe migration planned) [Live]
 motto: "Fail closed, test first, ship through pull requests."
 ```
 
@@ -61,14 +58,11 @@ motto: "Fail closed, test first, ship through pull requests."
 
 ### What I Do
 
-- Building **cross-review** — an MCP server that runs adversarial code review across **6 AI models** (GPT, Claude, Gemini, DeepSeek, Grok, Perplexity) with unanimous-convergence gates, evidence custody and cost accounting → Live on npm
-- Building **ultrabrain-mcp** — a structured deep-reasoning MCP server with branching, review and export → Live on npm
 - Shipping **Calculadora Android** — the currency calculator rebuilt as a native Android app in **Kotlin + Jetpack Compose** (Material 3, Hilt, Room, Retrofit/OkHttp), with the calculation engine as pure Kotlin in `:core:calc`; **published on Google Play**, no tracking, no ads, no account. Current original application code is proprietary; earlier AGPL grants and third-party licenses remain in effect.
 - Developing the **Astrólogo** and **Maestro** Android editions — native **Kotlin + Jetpack Compose** applications with published Android releases
 - Shipping **Reflexos da Alma** — a public blog PWA on Cloudflare (React 19, Workers, D1, Vertex AI chat/summaries, TipTap content pipeline)
 - Shipping **Oráculo Financeiro** — an inflation-indexed fixed-income dashboard (React, Workers, D1, AI analysis)
 - Building **Maestro** — a desktop writing & orchestration studio in **Tauri/Rust** with deterministic engines (citations, link integrity, web evidence)
-- Running **payments in production** — Mercado Pago Checkout Transparente + Orders API with 3DS and HMAC-signed webhooks; Stripe migration planned
 - Operating a fleet of repos with **SHA-pinned actions, CodeQL, Zizmor and Scorecard** — deploys only through CI
 - Practicing **TDD with fail-closed design** — RED before GREEN, gates that refuse to guess
 - Open to collaborate on **Edge, MCP & Full-Stack Projects**
@@ -213,7 +207,6 @@ motto: "Fail closed, test first, ship through pull requests."
 ### Payments & Integrations
 <p align="center">
   <img src="https://img.shields.io/badge/Mercado_Pago-00B1EA?style=for-the-badge&logo=mercadopago&logoColor=white" />
-  <img src="https://img.shields.io/badge/Stripe_(planned)-635BFF?style=for-the-badge&logo=stripe&logoColor=white" />
   <img src="https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white" />
   <img src="https://img.shields.io/badge/Slack_Integrations-4A154B?style=for-the-badge&logo=slack&logoColor=white" />
   <img src="https://img.shields.io/badge/Linear-5E6AD2?style=for-the-badge&logo=linear&logoColor=white" />
@@ -252,7 +245,6 @@ RED before GREEN — the failing test is half the proof
 External actions use full commit SHAs with version comments
 The GitHub Actions lockfile records direct and transitive action pins
 Nothing reaches production outside a pull request merged into main
-Six AI models argue over my code before it ships — unanimity or it doesn't merge
 Evidence over narrative: logs, SHAs and run IDs, or it didn't happen
 From idea to deployed edge worker is my favorite journey
 ```
@@ -270,22 +262,6 @@ From idea to deployed edge worker is my favorite journey
   <td width="50%" valign="top">
 
 ### What I'm Working On
-
-**cross-review**
-<br>TypeScript + MCP + 6 AI providers
-<br>Adversarial multi-model code review with unanimous-convergence gates, evidence custody, budget preflight
-<br>
-<img src="https://img.shields.io/badge/Status-Live_on_npm-brightgreen?style=flat-square" />
-
-<br><br>
-
-**ultrabrain-mcp**
-<br>TypeScript + MCP stdio server
-<br>Structured deep-reasoning sessions with branching, review and export
-<br>
-<img src="https://img.shields.io/badge/Status-Live_on_npm-brightgreen?style=flat-square" />
-
-<br><br>
 
 **Calculadora Android**
 <br>Kotlin + Jetpack Compose + Material 3
@@ -317,14 +293,6 @@ From idea to deployed edge worker is my favorite journey
 <br>
 <img src="https://img.shields.io/badge/Status-Shipping-blue?style=flat-square" />
 
-<br><br>
-
-**Sponsor Motor**
-<br>Cloudflare Worker + Hono + Mercado Pago
-<br>Donation payments with 3DS, signed webhooks and operator CLI
-<br>
-<img src="https://img.shields.io/badge/Status-Live_→_Stripe_planned-blue?style=flat-square" />
-
   </td>
   <td width="50%" valign="top">
 
@@ -350,7 +318,6 @@ From idea to deployed edge worker is my favorite journey
 
 **Up Next:**
 <br>
-<img src="https://img.shields.io/badge/Stripe_migration-635BFF?style=flat-square&logo=stripe&logoColor=white" />
 <img src="https://img.shields.io/badge/Gemini_explicit_caching-4285F4?style=flat-square&logo=googlecloud&logoColor=white" />
 <img src="https://img.shields.io/badge/Android_(Play_Store)-3DDC84?style=flat-square&logo=android&logoColor=white" />
 
