@@ -11,6 +11,12 @@ version. Dates are written `DD/MM/AAAA` in Brasília time (UTC−03:00).
 
 ## Unreleased
 
+- Remove `cross-review`, `ultrabrain-mcp` and Sponsor Motor, retired on 25/12/2026, from
+  the profile and the site, with the claims that depended on them: payments in production,
+  Stripe, six AI models per review and packages on npm. The Sponsor button and the site
+  link open GitHub Sponsors of `lcv-ideas-software` (LCV-967).
+- Track the `.jscpd.json` configuration.
+
 - Sync [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) with the workspace
   master and link both from the profile. Clarify that Actions use full commit
   SHAs with version comments alongside the workflow dependency lockfile, and
