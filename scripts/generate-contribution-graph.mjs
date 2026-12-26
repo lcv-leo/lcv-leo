@@ -12,7 +12,25 @@ import { pathToFileURL } from "node:url";
 import { fetchContributionCalendar, validateCalendar } from "./generate-contribution-snake.mjs";
 
 const DEFAULT_WINDOW_DAYS = 31;
-const DEFAULT_TITLE = "Leonardo's Contribution Graph";
+// The README shows the graph in English and the site shows it in Portuguese.
+const LANGUAGES = {
+  en: {
+    title: "Leonardo's Contribution Graph",
+    days: "Days",
+    contributions: "Contributions",
+    count: (total) => `${total} contribution${total === 1 ? "" : "s"}`,
+    describe: (total, first, last) =>
+      `Daily GitHub contributions over the latest ${total} days, from ${first} to ${last}.`,
+  },
+  "pt-BR": {
+    title: "Gráfico de contribuições do Leonardo",
+    days: "Dias",
+    contributions: "Contribuições",
+    count: (total) => `${total} ${total === 1 ? "contribuição" : "contribuições"}`,
+    describe: (total, first, last) =>
+      `Contribuições diárias no GitHub nos últimos ${total} dias, de ${first} a ${last}.`,
+  },
+};
 
 // Measured from the upstream tokyo-night card the README used before its host
 // was disabled: background, series, label and point colors, and the geometry of
@@ -95,7 +113,10 @@ function smoothSegments(points, { top, bottom, round }) {
 }
 
 export function renderContributionGraph(calendarInput, options = {}) {
-  const { title = DEFAULT_TITLE, windowDays = DEFAULT_WINDOW_DAYS } = options;
+  const { language = "en", windowDays = DEFAULT_WINDOW_DAYS } = options;
+  const labels = LANGUAGES[language];
+  invariant(labels, `Unsupported graph language: ${language}`);
+  const { title = labels.title } = options;
   const days = selectRecentDays(calendarInput, windowDays);
   invariant(days.length > 0, "The contribution calendar has no days to plot");
 
@@ -136,14 +157,14 @@ export function renderContributionGraph(calendarInput, options = {}) {
   const markers = points.map(
     (point) =>
       `  <circle class="graph-point" cx="${point.x}" cy="${point.y}" r="5">` +
-      `<title>${escapeXml(point.date)}: ${point.contributionCount} contribution${point.contributionCount === 1 ? "" : "s"}</title></circle>`,
+      `<title>${escapeXml(point.date)}: ${labels.count(point.contributionCount)}</title></circle>`,
   );
 
   return [
     `<?xml version="1.0" encoding="UTF-8"?>`,
     `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 ${CARD.width} ${CARD.height}" width="${CARD.width}" height="${CARD.height}">`,
     `  <title id="title">${escapeXml(title)}</title>`,
-    `  <desc id="description">Daily GitHub contributions over the latest ${days.length} days, from ${escapeXml(days[0].date)} to ${escapeXml(days.at(-1).date)}.</desc>`,
+    `  <desc id="description">${escapeXml(labels.describe(days.length, days[0].date, days.at(-1).date))}</desc>`,
     `  <style>`,
     `    .card-title { font: 600 20px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${CARD.series}; }`,
     `    .axis-label { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${CARD.series}; }`,
@@ -165,8 +186,8 @@ export function renderContributionGraph(calendarInput, options = {}) {
     ...markers,
     ...verticalLabels,
     ...horizontalLabels,
-    `  <text class="axis-title" x="${(left + right) / 2}" y="${CARD.height - 20}" text-anchor="middle">Days</text>`,
-    `  <text class="axis-title" x="20" y="${(top + bottom) / 2}" text-anchor="middle" transform="rotate(-90, 20, ${(top + bottom) / 2})">Contributions</text>`,
+    `  <text class="axis-title" x="${(left + right) / 2}" y="${CARD.height - 20}" text-anchor="middle">${labels.days}</text>`,
+    `  <text class="axis-title" x="20" y="${(top + bottom) / 2}" text-anchor="middle" transform="rotate(-90, 20, ${(top + bottom) / 2})">${labels.contributions}</text>`,
     `</svg>`,
     "",
   ].join("\n");
@@ -188,17 +209,18 @@ async function atomicWrite(targetPath, content) {
   }
 }
 
-export async function writeContributionGraphOutput({ calendar, title, output, windowDays }) {
+export async function writeContributionGraphOutput({ calendar, language, title, output, windowDays }) {
   invariant(typeof output === "string" && output.length > 0, "An output path is required");
-  await atomicWrite(output, renderContributionGraph(calendar, { title, windowDays }));
+  await atomicWrite(output, renderContributionGraph(calendar, { language, title, windowDays }));
 }
 
 function parseArguments(argv) {
   const options = {
     user: process.env.GITHUB_USER,
     token: process.env.GITHUB_TOKEN,
-    title: DEFAULT_TITLE,
+    title: undefined,
     output: "site/github-contribution-graph.svg",
+    outputPtBr: "site/github-contribution-graph.pt-BR.svg",
     fixture: undefined,
   };
 
@@ -209,6 +231,7 @@ function parseArguments(argv) {
     if (flag === "--user") options.user = value;
     else if (flag === "--title") options.title = value;
     else if (flag === "--output") options.output = value;
+    else if (flag === "--output-pt-br") options.outputPtBr = value;
     else if (flag === "--fixture") options.fixture = value;
     else throw new Error(`Unknown argument: ${flag}`);
     index += 1;
@@ -226,7 +249,14 @@ async function main() {
     title: options.title,
     output: options.output,
   });
-  process.stdout.write(`Generated contribution graph SVG at ${options.output}.\n`);
+  await writeContributionGraphOutput({
+    calendar,
+    language: "pt-BR",
+    output: options.outputPtBr,
+  });
+  process.stdout.write(
+    `Generated contribution graph SVGs at ${options.output} and ${options.outputPtBr}.\n`,
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

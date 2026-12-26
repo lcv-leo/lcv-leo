@@ -3,14 +3,14 @@
 </div>
 
 <h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=600&size=32&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=820&lines=Hi+I'm+Leonardo+Cardozo+Vargas;Full-Stack+%26+Edge+Developer;TypeScript+%E2%80%A2+React+%E2%80%A2+Cloudflare;Rust+%E2%80%A2+Tauri+%E2%80%A2+MCP+Servers;Kotlin+%E2%80%A2+Jetpack+Compose+%E2%80%A2+Android;Building+Real+Products+at+LCV+Ideas+%26+Software" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=600&size=32&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=820&lines=Hi+I'm+Leonardo+Cardozo+Vargas;Full-Stack+%26+Edge+Developer;TypeScript+%E2%80%A2+React+%E2%80%A2+Cloudflare;Kotlin+%E2%80%A2+Swift+%E2%80%A2+Rust/Tauri;Building+Real+Products+at+LCV+Ideas+%26+Software" alt="Typing SVG" />
 </h1>
 
-<h3 align="center">Founder & Developer @ LCV Ideas & Software<br>TypeScript • React • Cloudflare Workers • Rust/Tauri • Kotlin/Compose • MCP</h3>
+<h3 align="center">Founder & Developer @ LCV Ideas & Software<br>TypeScript • React • Cloudflare Workers • Rust/Tauri • Kotlin/Compose • Swift/SwiftUI • MCP</h3>
 
 <p align="center">
   <em>A passionate developer from Brazil</em><br>
-  <em>Building full-stack web, edge and desktop applications from idea to deployment</em><br>
+  <em>Building full-stack web, edge, desktop and mobile applications from idea to deployment</em><br>
   <em>Shipping real products with test-driven, fail-closed engineering</em>
 </p>
 
@@ -34,23 +34,24 @@
 ```yaml
 name: Leonardo Cardozo Vargas
 role: Founder, Full-Stack & Edge Developer
-location: Brazil
+location: São Paulo, Brazil
 organization: LCV Ideas & Software — https://www.lcv.dev
 stack:
-  languages: [TypeScript, JavaScript, Kotlin, Rust, Python, SQL, HTML, CSS]
-  frontend:  [React 19, Vite, TipTap, PWA/Workbox, DOMPurify]
-  edge:      [Cloudflare Workers, Cloudflare Pages, Hono, D1 (SQLite), Secrets Store, Cron Triggers]
+  languages: [TypeScript, JavaScript, Kotlin, Swift, Rust, Python, SQL, HTML, CSS]
+  frontend:  [React 19, Vite 8, TipTap, PWA/Workbox, DOMPurify]
+  edge:      [Cloudflare Workers, Cloudflare Pages, Hono, D1 (SQLite), R2, Secrets Store, Cron Triggers, Google Cloud Platform]
   desktop:   [Tauri (Rust)]
-  mobile:    [Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit/OkHttp, Gradle]
-  ai:        [MCP servers, Vertex AI (Gemini), Claude, GPT, Grok, DeepSeek, Perplexity]
-  payments:  [Mercado Pago]
+  mobile:    [Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit/OkHttp, Gradle, Swift, SwiftUI]
+  ai:        [Claude, Codex, Gemini (Vertex AI), Kimi, GLM, Qwen, MCP]
+  payments:  [Mercado Pago, Google Play Billing]
   quality:   [Vitest, Zod, Biome, ESLint, Prettier, CodeQL, Zizmor, OpenSSF Scorecard]
   ops:       [GitHub Actions, Wrangler, Dependabot, Linear, Slack]
 current:
+  - Oráculo Celestial → Astrological charts + AI analysis (Kotlin + Swift + React + Google Cloud) [Android, iOS, Web]
+  - Calculadora Financeira → Real cost of an international purchase in Brazilian reais (Kotlin + Swift) [Android, iOS]
+  - Maestro AI → Writing with several AI agents (Kotlin + Swift) [Android, iOS]
+  - Maestro Editorial AI → Portable editorial workbench (Tauri + Rust) [Windows]
   - Reflexos da Alma → Public blog PWA (React + Workers + D1 + Vertex AI) [Live]
-  - Oráculo Financeiro → Inflation-indexed fixed-income dashboard (React + Workers + D1) [Live]
-  - Calculadora Android → Native Kotlin/Compose port of the currency calculator [Published on Google Play]
-  - Maestro        → Desktop writing/orchestration studio (Tauri + Rust) [Shipping]
 motto: "Fail closed, test first, ship through pull requests."
 ```
 
@@ -58,11 +59,11 @@ motto: "Fail closed, test first, ship through pull requests."
 
 ### What I Do
 
-- Shipping **Calculadora Android** — the currency calculator rebuilt as a native Android app in **Kotlin + Jetpack Compose** (Material 3, Hilt, Room, Retrofit/OkHttp), with the calculation engine as pure Kotlin in `:core:calc`; **published on Google Play**, no tracking, no ads, no account. Current original application code is proprietary; earlier AGPL grants and third-party licenses remain in effect.
-- Developing the **Astrólogo** and **Maestro** Android editions — native **Kotlin + Jetpack Compose** applications with published Android releases
+- Publishing three native **Android apps** on the **Google Play Store**: **Calculadora Financeira**, **Maestro AI** and **Oráculo Celestial**, in **Kotlin + Jetpack Compose** with Material 3. Calculadora Financeira runs on a pure Kotlin calculation engine in `:core:calc`, with Hilt, Room and Retrofit/OkHttp, and has no AI, no ads and no account. Current original application code is proprietary; earlier AGPL grants and third-party licenses remain in effect.
+- Publishing the same three apps for iPhone on the **Apple App Store**, native in **Swift + SwiftUI**. Calculadora Financeira keeps its calculation engine in the `CalculadoraKit` Swift package and its data in SQLite, on the device
 - Shipping **Reflexos da Alma** — a public blog PWA on Cloudflare (React 19, Workers, D1, Vertex AI chat/summaries, TipTap content pipeline)
-- Shipping **Oráculo Financeiro** — an inflation-indexed fixed-income dashboard (React, Workers, D1, AI analysis)
-- Building **Maestro** — a desktop writing & orchestration studio in **Tauri/Rust** with deterministic engines (citations, link integrity, web evidence)
+- Shipping the **Oráculo Celestial** web app: astrological charts with deterministic calculation and AI-written interpretation (React 19 on Cloudflare with D1, services on Google Cloud Platform)
+- Publishing **Maestro Editorial AI**, a portable editorial workbench for Windows in **Tauri/Rust**: the agent that writes does not vote as a reviewer, and the final text comes out only after the ABNT citations, the link audit and the web evidence checks
 - Operating a fleet of repos with **SHA-pinned actions, CodeQL, Zizmor and Scorecard** — deploys only through CI
 - Practicing **TDD with fail-closed design** — RED before GREEN, gates that refuse to guess
 - Open to collaborate on **Edge, MCP & Full-Stack Projects**
@@ -119,7 +120,7 @@ motto: "Fail closed, test first, ship through pull requests."
   </td>
   <td align="center" width="100">
     <img src="https://raw.githubusercontent.com/lcv-leo/lcv-leo/main/site/assets/devicon/icons/vitejs/vitejs-original.svg" width="50" height="50" alt="Vite" />
-    <br><sub><b>Vite</b></sub>
+    <br><sub><b>Vite 8</b></sub>
   </td>
   <td align="center" width="100">
     <img src="https://img.shields.io/badge/TipTap-000000?style=flat-square&logo=tiptap&logoColor=white" alt="TipTap" />
@@ -160,6 +161,14 @@ motto: "Fail closed, test first, ship through pull requests."
     <br><sub><b>D1 (SQLite)</b></sub>
   </td>
   <td align="center" width="100">
+    <img src="https://img.shields.io/badge/R2-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="Cloudflare R2" />
+    <br><sub><b>R2</b></sub>
+  </td>
+  <td align="center" width="100">
+    <img src="https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white" alt="Google Cloud Platform" />
+    <br><sub><b>Google Cloud</b></sub>
+  </td>
+  <td align="center" width="100">
     <img src="https://raw.githubusercontent.com/lcv-leo/lcv-leo/main/site/assets/devicon/icons/tauri/tauri-original.svg" width="50" height="50" alt="Tauri" />
     <br><sub><b>Tauri</b></sub>
   </td>
@@ -190,23 +199,35 @@ motto: "Fail closed, test first, ship through pull requests."
   <img src="https://img.shields.io/badge/Hilt-2196F3?style=for-the-badge&logo=android&logoColor=white" />
   <img src="https://img.shields.io/badge/Room-FF6F00?style=for-the-badge&logo=sqlite&logoColor=white" />
   <img src="https://img.shields.io/badge/Retrofit_%2F_OkHttp-3E4348?style=for-the-badge&logo=square&logoColor=white" />
-  <img src="https://img.shields.io/badge/Google_Play-414141?style=for-the-badge&logo=googleplay&logoColor=white" />
+  <img src="https://img.shields.io/badge/Google_Play_Store-414141?style=for-the-badge&logo=googleplay&logoColor=white" />
+</p>
+
+### Mobile (iOS)
+<p align="center">
+  <img src="https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white" />
+  <img src="https://img.shields.io/badge/SwiftUI-0A84FF?style=for-the-badge&logo=swift&logoColor=white" />
+  <img src="https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white" />
+  <img src="https://img.shields.io/badge/Swift_Package-F05138?style=for-the-badge&logo=swift&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white" />
+  <img src="https://img.shields.io/badge/Apple_App_Store-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" />
 </p>
 
 ### AI & MCP
 <p align="center">
   <img src="https://img.shields.io/badge/Model_Context_Protocol-000000?style=for-the-badge&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vertex_AI_(Gemini)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" />
   <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/GPT-412991?style=for-the-badge&logo=openai&logoColor=white" />
-  <img src="https://img.shields.io/badge/Grok-000000?style=for-the-badge&logo=x&logoColor=white" />
-  <img src="https://img.shields.io/badge/DeepSeek-4D6BFE?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Perplexity-1FB8CD?style=for-the-badge&logo=perplexity&logoColor=white" />
+  <img src="https://img.shields.io/badge/Codex-412991?style=for-the-badge&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vertex_AI_(Gemini)-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white" />
+  <img src="https://img.shields.io/badge/Kimi-16191E?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/GLM-2D6CDF?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Qwen-615CED?style=for-the-badge" />
 </p>
 
 ### Payments & Integrations
 <p align="center">
-  <img src="https://img.shields.io/badge/Mercado_Pago-00B1EA?style=for-the-badge&logo=mercadopago&logoColor=white" />
+  <img src="https://img.shields.io/badge/Mercado_Pago_Checkout_Pro-00B1EA?style=for-the-badge&logo=mercadopago&logoColor=white" />
+  <img src="https://img.shields.io/badge/Google_Play_Billing-414141?style=for-the-badge&logo=googleplay&logoColor=white" />
   <img src="https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white" />
   <img src="https://img.shields.io/badge/Slack_Integrations-4A154B?style=for-the-badge&logo=slack&logoColor=white" />
   <img src="https://img.shields.io/badge/Linear-5E6AD2?style=for-the-badge&logo=linear&logoColor=white" />
@@ -230,7 +251,6 @@ motto: "Fail closed, test first, ship through pull requests."
   <img src="https://img.shields.io/badge/Wrangler-F38020?style=for-the-badge&logo=cloudflare&logoColor=white" />
   <img src="https://img.shields.io/badge/Dependabot-025E8C?style=for-the-badge&logo=dependabot&logoColor=white" />
   <img src="https://img.shields.io/badge/SHA--pinned_Actions-181717?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/npm_Publishing-CB3837?style=for-the-badge&logo=npm&logoColor=white" />
 </p>
 
 </div>
@@ -263,11 +283,27 @@ From idea to deployed edge worker is my favorite journey
 
 ### What I'm Working On
 
-**Calculadora Android**
-<br>Kotlin + Jetpack Compose + Material 3
-<br>Native Android port of the currency calculator — pure-Kotlin engine, Room cache, Hilt injection; no tracking, no ads, no account
+**Oráculo Celestial**
+<br>Kotlin + Swift + React + Google Cloud
+<br>Natal chart, transits and synastry, with AI analysis of the chart
 <br>
-<img src="https://img.shields.io/badge/Status-Live_on_Google_Play-brightgreen?style=flat-square" />
+<img src="https://img.shields.io/badge/Status-Live_on_Android%2C_iOS_and_Web-brightgreen?style=flat-square" />
+
+<br><br>
+
+**Calculadora Financeira**
+<br>Kotlin + Jetpack Compose, Swift + SwiftUI
+<br>Simulator of the real cost, in Brazilian reais, of an international purchase; no AI, no ads, no account
+<br>
+<img src="https://img.shields.io/badge/Status-Live_on_Android_and_iOS-brightgreen?style=flat-square" />
+
+<br><br>
+
+**Maestro**
+<br>Kotlin + Swift + Tauri (Rust)
+<br>Writing with several AI agents: one writes and the others review. Maestro AI on the phone, Maestro Editorial AI on the computer
+<br>
+<img src="https://img.shields.io/badge/Status-Live_on_Android%2C_iOS_and_Windows-brightgreen?style=flat-square" />
 
 <br><br>
 
@@ -277,41 +313,24 @@ From idea to deployed edge worker is my favorite journey
 <br>
 <img src="https://img.shields.io/badge/Status-Live-brightgreen?style=flat-square" />
 
-<br><br>
-
-**Oráculo Financeiro**
-<br>React + Workers + D1 + Vertex AI
-<br>Inflation-indexed fixed-income dashboard with AI analysis
-<br>
-<img src="https://img.shields.io/badge/Status-Live-brightgreen?style=flat-square" />
-
-<br><br>
-
-**Maestro**
-<br>Tauri (Rust) + TypeScript
-<br>Desktop writing & orchestration studio — ABNT citations, link integrity, web evidence engines
-<br>
-<img src="https://img.shields.io/badge/Status-Shipping-blue?style=flat-square" />
-
   </td>
   <td width="50%" valign="top">
 
 ### Skills Shipped in Production
 
 <img src="https://img.shields.io/badge/TypeScript_end--to--end-3178C6?style=flat-square&logo=typescript&logoColor=white" />
-<img src="https://img.shields.io/badge/React_19_+_Vite-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
+<img src="https://img.shields.io/badge/React_19_+_Vite_8-20232A?style=flat-square&logo=react&logoColor=61DAFB" />
 <img src="https://img.shields.io/badge/Cloudflare_Workers_+_Pages-F38020?style=flat-square&logo=cloudflare&logoColor=white" />
 <img src="https://img.shields.io/badge/Hono_on_the_edge-E36002?style=flat-square&logo=hono&logoColor=white" />
 <img src="https://img.shields.io/badge/D1_+_migrations-F38020?style=flat-square&logo=sqlite&logoColor=white" />
-<img src="https://img.shields.io/badge/MCP_servers_(stdio)-000000?style=flat-square&logo=anthropic&logoColor=white" />
 <img src="https://img.shields.io/badge/Vertex_AI_SA_OAuth-4285F4?style=flat-square&logo=googlecloud&logoColor=white" />
-<img src="https://img.shields.io/badge/Mercado_Pago_3DS-00B1EA?style=flat-square&logo=mercadopago&logoColor=white" />
+<img src="https://img.shields.io/badge/Mercado_Pago_Checkout_Pro-00B1EA?style=flat-square&logo=mercadopago&logoColor=white" />
 <img src="https://img.shields.io/badge/HMAC_signed_webhooks-333333?style=flat-square&logo=letsencrypt&logoColor=white" />
 <img src="https://img.shields.io/badge/Tauri_desktop-24C8DB?style=flat-square&logo=tauri&logoColor=white" />
 <img src="https://img.shields.io/badge/Kotlin_%2B_Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white" />
+<img src="https://img.shields.io/badge/Swift_%2B_SwiftUI-F05138?style=flat-square&logo=swift&logoColor=white" />
 <img src="https://img.shields.io/badge/Vitest_TDD-6E9F18?style=flat-square&logo=vitest&logoColor=white" />
 <img src="https://img.shields.io/badge/Zod_validation-3E67B1?style=flat-square&logo=zod&logoColor=white" />
-<img src="https://img.shields.io/badge/npm_publishing-CB3837?style=flat-square&logo=npm&logoColor=white" />
 <img src="https://img.shields.io/badge/PWA_offline--first-5A0FC8?style=flat-square&logo=pwa&logoColor=white" />
 
 <br><br>
@@ -319,7 +338,6 @@ From idea to deployed edge worker is my favorite journey
 **Up Next:**
 <br>
 <img src="https://img.shields.io/badge/Gemini_explicit_caching-4285F4?style=flat-square&logo=googlecloud&logoColor=white" />
-<img src="https://img.shields.io/badge/Android_(Play_Store)-3DDC84?style=flat-square&logo=android&logoColor=white" />
 
   </td>
 </tr>

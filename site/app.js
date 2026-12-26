@@ -4,28 +4,32 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ============ about.yaml — content mirrored from the profile README ============ */
+  /* ============ sobre.yaml: the profile as code ============ */
   // Each line is a list of [cssClass, text] segments, pre-tokenized for highlighting.
   const K = "y-key", S = "y-str", P = "y-punc", A = "y-arrow", T = "y-tag";
   const YAML = [
-    [[K, "name"], [P, ": "], [S, "Leonardo Cardozo Vargas"]],
-    [[K, "role"], [P, ": "], [S, "Founder, Full-Stack & Edge Developer"]],
-    [[K, "location"], [P, ": "], [S, "Brazil"]],
-    [[K, "organization"], [P, ": "], [S, "LCV Ideas & Software — https://www.lcv.dev"]],
+    [[K, "nome"], [P, ": "], [S, "Leonardo Cardozo Vargas"]],
+    [[K, "papel"], [P, ": "], [S, "Fundador, desenvolvedor full-stack e edge"]],
+    [[K, "local"], [P, ": "], [S, "São Paulo, Brasil"]],
+    [[K, "empresa"], [P, ": "], [S, "LCV Ideas & Software"]],
+    [[K, "site"], [P, ": "], [S, "https://www.lcv.dev"]],
     [[K, "stack"], [P, ":"]],
-    [[P, "  "], [K, "languages"], [P, ": ["], [S, "TypeScript, JavaScript, Rust, Python, SQL"], [P, "]"]],
-    [[P, "  "], [K, "frontend"], [P, ":  ["], [S, "React 19, Vite, TipTap, PWA/Workbox, DOMPurify"], [P, "]"]],
-    [[P, "  "], [K, "edge"], [P, ":      ["], [S, "CF Workers, Pages, Hono, D1, Secrets Store, Cron"], [P, "]"]],
-    [[P, "  "], [K, "desktop"], [P, ":   ["], [S, "Tauri (Rust)"], [P, "]"]],
-    [[P, "  "], [K, "ai"], [P, ":        ["], [S, "MCP servers, Vertex AI, Claude, GPT, Grok, DeepSeek, Perplexity"], [P, "]"]],
-    [[P, "  "], [K, "payments"], [P, ":  ["], [S, "Mercado Pago"], [P, "]"]],
-    [[P, "  "], [K, "quality"], [P, ":   ["], [S, "Vitest, Zod, Biome, CodeQL, Zizmor, Scorecard"], [P, "]"]],
-    [[P, "  "], [K, "ops"], [P, ":       ["], [S, "GitHub Actions, Dependabot, Linear, Slack"], [P, "]"]],
-    [[K, "current"], [P, ":"]],
-    [[P, "  - "], [T, "Reflexos da Alma"], [P, " "], [A, "→"], [S, " blog PWA · React + Workers + D1 "], [P, "["], [T, "Live"], [P, "]"]],
-    [[P, "  - "], [T, "Oráculo Financeiro"], [P, " "], [A, "→"], [S, " fixed-income dashboard "], [P, "["], [T, "Live"], [P, "]"]],
-    [[P, "  - "], [T, "Maestro"], [P, "        "], [A, "→"], [S, " desktop studio · Tauri + Rust "], [P, "["], [T, "Shipping"], [P, "]"]],
-    [[K, "motto"], [P, ": "], [S, "\"Fail closed, test first, ship through pull requests.\""]],
+    [[P, "  "], [K, "linguagens"], [P, ": ["], [S, "TypeScript, JavaScript, Kotlin, Swift, Rust, Python, SQL"], [P, "]"]],
+    [[P, "  "], [K, "frontend"], [P, ":   ["], [S, "React 19, Vite 8, TipTap, PWA/Workbox, DOMPurify"], [P, "]"]],
+    [[P, "  "], [K, "edge"], [P, ":       ["], [S, "CF Workers, Pages, Hono, D1, R2, Secrets Store, Cron, GCP"], [P, "]"]],
+    [[P, "  "], [K, "mobile"], [P, ":     ["], [S, "Kotlin + Compose, Swift + SwiftUI"], [P, "]"]],
+    [[P, "  "], [K, "desktop"], [P, ":    ["], [S, "Tauri (Rust)"], [P, "]"]],
+    [[P, "  "], [K, "ia"], [P, ":         ["], [S, "Claude, Codex, Gemini, Kimi, GLM, Qwen, MCP"], [P, "]"]],
+    [[P, "  "], [K, "pagamentos"], [P, ": ["], [S, "Mercado Pago, Google Play Billing"], [P, "]"]],
+    [[P, "  "], [K, "qualidade"], [P, ":  ["], [S, "Vitest, Zod, Biome, CodeQL, Zizmor, Scorecard"], [P, "]"]],
+    [[P, "  "], [K, "ops"], [P, ":        ["], [S, "GitHub Actions, Dependabot, Linear, Slack"], [P, "]"]],
+    [[K, "atual"], [P, ":"]],
+    [[P, "  - "], [T, "Oráculo Celestial"], [P, " "], [A, "→"], [S, " mapas astrais + IA "], [P, "["], [T, "Android, iOS, Web"], [P, "]"]],
+    [[P, "  - "], [T, "Calculadora Financeira"], [P, " "], [A, "→"], [S, " compra internacional em reais "], [P, "["], [T, "Android, iOS"], [P, "]"]],
+    [[P, "  - "], [T, "Maestro AI"], [P, " "], [A, "→"], [S, " escrita com vários agentes "], [P, "["], [T, "Android, iOS"], [P, "]"]],
+    [[P, "  - "], [T, "Maestro Editorial AI"], [P, " "], [A, "→"], [S, " bancada editorial "], [P, "["], [T, "Windows"], [P, "]"]],
+    [[P, "  - "], [T, "Reflexos da Alma"], [P, " "], [A, "→"], [S, " blog público + IA "], [P, "["], [T, "No ar"], [P, "]"]],
+    [[K, "lema"], [P, ": "], [S, "\"Fail closed, test first, ship through pull requests.\""]],
   ];
 
   const code = document.getElementById("editor-code");
@@ -116,10 +120,10 @@
 
   /* ============ hero role rotation ============ */
   const ROLES = [
-    "Full-Stack & Edge Developer",
+    "Desenvolvedor full-stack e edge",
     "TypeScript • React • Cloudflare",
-    "Rust • Tauri • MCP Servers",
-    "Building Real Products at LCV Ideas & Software",
+    "Kotlin • Swift • Rust/Tauri",
+    "Criando produtos na LCV Ideas & Software",
   ];
   const roleEl = document.getElementById("role-type");
   if (roleEl && !reduceMotion) {
@@ -151,12 +155,14 @@
   }
 
   /* ============ animated counters ============ */
-  function animateCount(el, target) {
-    if (reduceMotion) { el.textContent = String(target); return; }
+  // the target is read on every frame: the GitHub API can answer mid-animation
+  function animateCount(el) {
+    const target = () => Number(el.dataset.count) || 0;
+    if (reduceMotion) { el.textContent = String(target()); return; }
     const dur = 900, t0 = performance.now();
     (function tick(t) {
       const p = Math.min(1, (t - t0) / dur);
-      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      el.textContent = String(Math.round(target() * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(tick);
     })(t0);
   }
@@ -165,7 +171,7 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          animateCount(e.target, Number(e.target.dataset.count) || 0);
+          animateCount(e.target);
           io.unobserve(e.target);
         }
       });
@@ -195,10 +201,8 @@
       const jEl = document.getElementById("ghcard-joined");
       if (jEl && data.created_at) {
         const joined = new Date(data.created_at);
-        const months = Math.max(0, Math.floor((Date.now() - joined.getTime()) / 2629800000));
-        jEl.textContent = months < 1 ? "Joined GitHub this month"
-          : months < 12 ? "Joined GitHub " + months + (months === 1 ? " month ago" : " months ago")
-          : "Joined GitHub " + joined.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        jEl.textContent = "No GitHub desde " +
+          joined.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
       }
     })
     .catch(() => {});
