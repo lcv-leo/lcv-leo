@@ -11,6 +11,12 @@ version. Dates are written `DD/MM/AAAA` in Brasília time (UTC−03:00).
 
 ## Unreleased
 
+- Arrange the Android, iOS, web and Windows cards of the site in two rows of two, one per row
+  on phones. The Windows card stood alone in a second row (LCVLEO-57).
+- Remove the "A seguir" list from the site. Its only item, explicit Gemini caching, is not
+  planned (LCVLEO-57).
+- Keep the GitHub activity section inside a 320 px wide screen. It passed the edge by 6 px
+  (LCVLEO-57).
 - Translate lcv-leo.lcv.dev to Brazilian Portuguese and bring its facts up to date with
   www.lcv.dev: nine published applications, with the Android apps on the Google Play Store,
   the iOS apps on the Apple App Store, Oráculo Celestial on the web and Maestro Editorial AI

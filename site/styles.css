@@ -280,9 +280,10 @@ img { max-width: 100%; }
 
 /* ============ CARDS (What I Do) ============ */
 .cards {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
 }
+@media (max-width: 680px) { .cards { grid-template-columns: 1fr; } }
 .card {
   background: var(--tn-bg);
   border: 1px solid var(--tn-border);
@@ -394,10 +395,9 @@ img { max-width: 100%; }
   margin-bottom: .9rem; letter-spacing: .02em;
 }
 .focus__skills h3::before { content: "# "; color: var(--tn-comment); }
-.focus__next { margin-top: 1.4rem; }
 
 /* ============ ANALYTICS ============ */
-.analytics { display: grid; gap: 1.1rem; justify-items: center; }
+.analytics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; justify-items: center; }
 .analytics img {
   border-radius: var(--radius-sm);
   border: 1px solid var(--tn-border); max-width: 100%;
