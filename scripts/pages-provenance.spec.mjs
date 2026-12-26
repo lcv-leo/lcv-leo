@@ -790,6 +790,8 @@ test("live GitHub values that arrive during the counter animation stay on the pa
   const context = await browser.newContext({
     reducedMotion: "no-preference",
     serviceWorkers: "block",
+    // tall enough to hold the counters whatever fonts the machine has: they start when visible
+    viewport: { width: 1280, height: 2000 },
   });
   const page = await context.newPage();
   const cors = { "access-control-allow-origin": "*" };
