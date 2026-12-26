@@ -74,6 +74,26 @@ test("renders the tokyo-night card with the measured visual contract", () => {
   );
 });
 
+test("renders the site card in Portuguese with the same plot as the English card", () => {
+  const calendar = buildCalendar(40, (index) => (index === 39 ? 1 : 2));
+  const english = renderContributionGraph(calendar);
+  const portuguese = renderContributionGraph(calendar, { language: "pt-BR" });
+
+  assert.match(portuguese, /<text class="card-title"[^>]*>Gráfico de contribuições do Leonardo</u);
+  assert.match(portuguese, />Dias</u);
+  assert.match(portuguese, />Contribuições</u);
+  assert.match(portuguese, /: 1 contribuição</u);
+  assert.match(portuguese, /: 2 contribuições</u);
+  assert.match(portuguese, /nos últimos 31 dias, de 2026-08-11 a 2026-09-10\./u);
+  assert.doesNotMatch(portuguese, /Contribution|Days|Daily/u);
+  const plotOf = (svg) => svg.match(/<path class="graph-line" d="([^"]+)"/u)[1];
+  assert.equal(plotOf(portuguese), plotOf(english));
+});
+
+test("rejects a language without labels", () => {
+  assert.throws(() => renderContributionGraph(buildCalendar(9), { language: "fr" }), /language: fr/);
+});
+
 test("escapes hostile titles instead of emitting raw markup", () => {
   const svg = renderContributionGraph(buildCalendar(40), {
     title: '</text><script>alert(1)</script>',

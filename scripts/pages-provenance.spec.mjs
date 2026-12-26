@@ -784,6 +784,63 @@ test("analytics retry uses the exact delayed query once and hides on hard failur
   await assertAnalyticsRetrySemantics(browser);
 });
 
+test("live GitHub values that arrive during the counter animation stay on the page", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    reducedMotion: "no-preference",
+    serviceWorkers: "block",
+    // tall enough to hold the counters whatever fonts the machine has: they start when visible
+    viewport: { width: 1280, height: 2000 },
+  });
+  const page = await context.newPage();
+  const cors = { "access-control-allow-origin": "*" };
+  const responses = new Map([
+    [PAGE_DOCUMENT_URL, { body: pageSource, contentType: "text/html; charset=utf-8" }],
+    [APP_URL, { body: scriptSource, contentType: "text/javascript; charset=utf-8" }],
+    [LOCAL_STYLESHEET_URL, { body: stylesheetSource, contentType: "text/css; charset=utf-8" }],
+    [REPOSITORIES_API_URL, { headers: cors, json: [{ stargazers_count: 5 }] }],
+  ]);
+  const profile = Promise.withResolvers();
+
+  await page.clock.install({ time: Date.parse(FIXED_TIME) - 60_000 });
+  await page.clock.pauseAt(FIXED_TIME);
+  await context.route("**/*", async (route) => {
+    const url = route.request().url();
+    if (url === PROFILE_API_URL) {
+      await route.fulfill({ headers: cors, json: await profile.promise });
+      return;
+    }
+    const response = responses.get(url);
+    if (response) await route.fulfill(response);
+    else await route.abort("blockedbyclient");
+  });
+
+  try {
+    await page.goto(PAGE_DOCUMENT_URL, { waitUntil: "load" });
+    const followers = page.locator("#stat-followers");
+    await expect
+      .poll(async () => {
+        await page.clock.runFor(50);
+        return followers.textContent();
+      })
+      .not.toBe("0");
+
+    profile.resolve({ created_at: "2026-03-13T23:56:55Z", followers: 700, public_repos: 30 });
+    await expect(followers).toHaveAttribute("data-count", "700");
+    await page.clock.runFor(2_000);
+
+    await expect(followers).toHaveText("700");
+    await expect(page.locator("#stat-repos")).toHaveText("30");
+    await expect(page.locator("#stat-stars")).toHaveText("5");
+    await expect(page.locator("#ghcard-followers")).toHaveText("700");
+    await expect(page.locator("#ghcard-repos")).toHaveText("30");
+    await expect(page.locator("#ghcard-joined")).toHaveText("No GitHub desde março de 2026");
+  } finally {
+    await context.close();
+  }
+});
+
 test("browser semantics reject inert policy, inert script, and quoted-tag-boundary mutants", async ({
   browser,
 }) => {

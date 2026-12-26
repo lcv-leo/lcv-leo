@@ -11,6 +11,22 @@ version. Dates are written `DD/MM/AAAA` in Brasília time (UTC−03:00).
 
 ## Unreleased
 
+- Translate lcv-leo.lcv.dev to Brazilian Portuguese and bring its facts up to date with
+  www.lcv.dev: nine published applications, with the Android apps on the Google Play Store,
+  the iOS apps on the Apple App Store, Oráculo Celestial on the web and Maestro Editorial AI
+  for Windows; the current AI providers; the iOS and Google Cloud Platform stack. Oráculo
+  Financeiro, npm publishing, the stdio MCP servers and Mercado Pago 3DS leave the page with
+  the projects they came from (LCVLEO-56).
+- Bring the same facts up to date in the profile `README.md`, which stays in English
+  (LCVLEO-56).
+- Keep the live GitHub numbers on the page. The counter animation overwrote a value that
+  arrived while it was running, so the site showed 4 followers after receiving 13
+  (LCVLEO-56).
+- Lighten the two grey text tones of the site. The lowest contrast of a visible text goes
+  from 2.43:1 to 4.62:1, above the WCAG AA minimum of 4.5:1 (LCVLEO-56).
+- Generate the contribution graph in Portuguese for the site
+  (`github-contribution-graph.pt-BR.svg`); the README keeps the English one (LCVLEO-56).
+
 - Remove `cross-review`, `ultrabrain-mcp` and Sponsor Motor, retired on 25/12/2026, from
   the profile and the site, with the claims that depended on them: payments in production,
   Stripe, six AI models per review and packages on npm. The Sponsor button and the site
